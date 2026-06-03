@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JITO Hyderabad x Digital Scholar — AI Masterclass Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F5EDD6;
+    --gold-pale: #FBF7EE;
+    --ink: #1A1410;
+    --ink-mid: #3D3228;
+    --ink-soft: #6B5C4E;
+    --ink-muted: #9E8E82;
+    --cream: #FDFAF5;
+    --cream-dark: #F3EDE3;
+    --white: #FFFFFF;
+    --border: rgba(201,168,76,0.25);
+    --border-light: rgba(201,168,76,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* COVER */
+  .cover {
+    background: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.10);
+  }
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative; z-index: 1;
+  }
+  .brand-mark {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .cover-badge {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.6);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 6px 14px;
+    border-radius: 2px;
+  }
+  .cover-main { position: relative; z-index: 1; }
+  .cover-eyebrow {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0.8;
+  }
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--cream);
+    margin-bottom: 32px;
+  }
+  .cover-title span { color: var(--gold); }
+  .cover-desc {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(253,250,245,0.55);
+    max-width: 520px;
+    line-height: 1.75;
+    margin-bottom: 48px;
+  }
+  .cover-meta-row {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .cover-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .cover-meta-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(201,168,76,0.55);
+    font-weight: 500;
+  }
+  .cover-meta-value {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--cream);
+  }
+  .cover-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    position: relative; z-index: 1;
+    padding-top: 40px;
+    border-top: 1px solid rgba(201,168,76,0.12);
+  }
+  .cover-bottom-left, .cover-bottom-right {
+    font-size: 12px;
+    color: rgba(253,250,245,0.35);
+    letter-spacing: 0.05em;
+  }
+  .cover-bottom-right { text-align: right; }
+
+  /* GOLD BAR */
+  .gold-bar {
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), #e8c97a, var(--gold));
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 72px 64px;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .section:last-child { border-bottom: none; }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-subtitle {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    max-width: 620px;
+    line-height: 1.75;
+    margin-bottom: 52px;
+  }
+
+  /* SESSION LAYOUT */
+  .session-block {
+    background: var(--white);
+    border-radius: 14px;
+    border: 1px solid var(--border-light);
+    overflow: hidden;
+    box-shadow: 0 2px 24px rgba(26,20,16,0.06);
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .session-block.visible { opacity: 1; transform: translateY(0); }
+
+  .session-header {
+    background: var(--ink);
+    padding: 32px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .session-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .session-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .session-trainer {
+    font-size: 13px;
+    color: rgba(253,250,245,0.5);
+    font-weight: 300;
+  }
+  .session-trainer strong {
+    color: rgba(253,250,245,0.85);
+    font-weight: 500;
+  }
+  .session-tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 6px 16px;
+    border-radius: 30px;
+    white-space: nowrap;
+    align-self: flex-start;
+  }
+
+  .session-body { padding: 40px; }
+
+  /* MODULE GRID */
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+  .module-card {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 24px 26px;
+    border: 1px solid var(--border-light);
+    position: relative;
+  }
+  .module-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .module-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 14px;
+    line-height: 1.3;
+  }
+  .module-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .module-points li {
+    font-size: 13px;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    line-height: 1.55;
+  }
+  .module-points li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+
+  /* OUTCOME BOX */
+  .outcome-box {
+    background: var(--ink);
+    border-radius: 10px;
+    padding: 28px 32px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .outcome-icon {
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .outcome-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .outcome-text {
+    font-size: 14px;
+    color: rgba(253,250,245,0.7);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+
+  /* SPEAKERS */
+  .speakers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .speaker-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 32px;
+    border: 1px solid var(--border-light);
+  }
+  .speaker-initials {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .speaker-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .speaker-role {
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .speaker-bio {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.75;
+  }
+
+  /* INVESTMENT */
+  .investment-section {
+    background: var(--ink);
+  }
+  .investment-section .eyebrow { color: var(--gold); }
+  .investment-section .section-title { color: var(--cream); }
+  .investment-section .section-title em { color: var(--gold); }
+  .investment-section .section-subtitle { color: rgba(253,250,245,0.45); }
+
+  .investment-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .investment-card {
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 12px;
+    padding: 36px 32px;
+    position: relative;
+    background: rgba(255,255,255,0.03);
+    transition: background 0.3s;
+  }
+  .investment-card:hover { background: rgba(201,168,76,0.05); }
+  .investment-card.featured {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.07);
+  }
+  .featured-badge {
+    position: absolute;
+    top: -12px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 30px;
+    white-space: nowrap;
+  }
+  .inv-duration {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .inv-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .inv-price-sub {
+    font-size: 13px;
+    color: rgba(253,250,245,0.4);
+    font-weight: 300;
+    margin-bottom: 24px;
+  }
+  .inv-includes {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .inv-includes li {
+    font-size: 13px;
+    color: rgba(253,250,245,0.6);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+  }
+  .inv-includes li::before {
+    content: '✓';
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .inv-note {
+    margin-top: 36px;
+    font-size: 13px;
+    color: rgba(253,250,245,0.3);
+    text-align: center;
+    line-height: 1.7;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--ink);
+    padding: 40px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cream);
+  }
+  .footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: right;
+  }
+  .footer-contact a {
+    font-size: 13px;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(253,250,245,0.25);
+    width: 100%;
+    padding-top: 20px;
+    border-top: 1px solid rgba(201,168,76,0.08);
+    text-align: center;
+    letter-spacing: 0.04em;
+  }
+
+  @media(max-width: 768px) {
+    .cover { padding: 40px 28px; }
+    .section { padding: 52px 28px; }
+    .session-header { padding: 24px 28px; }
+    .session-body { padding: 28px; }
+    .footer { padding: 32px 28px; }
+    .modules-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-top">
+    <div class="brand-mark">Digital Scholar</div>
+    <div class="cover-badge">Confidential Proposal</div>
+  </div>
+
+  <div class="cover-main">
+    <div class="cover-eyebrow">Prepared for JITO Hyderabad</div>
+    <h1 class="cover-title">
+      AI <span>Masterclass</span><br>Proposal
+    </h1>
+    <p class="cover-desc">
+      A high-impact, back-to-back live masterclass designed for JITO Hyderabad's youth business community. Two sessions, two world-class trainers, and the AI skills that every young entrepreneur needs right now.
+    </p>
+    <div class="cover-meta-row">
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Presented by</span>
+        <span class="cover-meta-value">Digital Scholar</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Trainers</span>
+        <span class="cover-meta-value">Rishi Jain &amp; Sorav Jain</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Format</span>
+        <span class="cover-meta-value">Offline · Hyderabad</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Audience</span>
+        <span class="cover-meta-value">JITO Youth Members</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    <div class="cover-bottom-left">digitalscholar.in &nbsp;|&nbsp; bde@digitalscholar.in</div>
+    <div class="cover-bottom-right">+91 86104 25655</div>
+  </div>
+</div>
+
+<div class="gold-bar"></div>
+
+<!-- CURRICULUM -->
+<div class="section">
+  <div class="eyebrow">The Curriculum</div>
+  <h2 class="section-title">Two Sessions. <em>One Full Day.</em> Real Outcomes.</h2>
+  <p class="section-subtitle">
+    Both sessions run back to back at a venue of JITO Hyderabad's choice. Every module is built for young entrepreneurs who want to apply AI to their business immediately — no fluff, no theory overload.
+  </p>
+
+  <!-- SESSION 1 -->
+  <div class="session-block">
+    <div class="session-header">
+      <div>
+        <div class="session-label">Session 01</div>
+        <div class="session-name">The AI-Powered Business Playbook</div>
+        <div class="session-trainer"><strong>Rishi Jain</strong> &nbsp;·&nbsp; CEO &amp; Co-Founder, Digital Scholar</div>
+      </div>
+      <div class="session-tag">AI for Business</div>
+    </div>
+    <div class="session-body">
+      <div class="modules-grid">
+
+        <div class="module-card">
+          <div class="module-tag">Module 01</div>
+          <div class="module-title">AI Literacy &amp; The Art of Prompting</div>
+          <ul class="module-points">
+            <li>Understand how AI tools work and where they fit in your business</li>
+            <li>Master prompt engineering to get professional-grade outputs every time</li>
+          </ul>
+        </div>
+
+        <div class="module-card">
+          <div class="module-tag">Module 02</div>
+          <div class="module-title">Claude as Your Lead Generation Engine</div>
+          <ul class="module-points">
+            <li>Build AI-powered lead pipelines and outreach sequences using Claude</li>
+            <li>Generate qualified leads on autopilot without a sales team</li>
+          </ul>
+        </div>
+
+        <div class="module-card">
+          <div class="module-tag">Module 03</div>
+          <div class="module-title">Build Your Website with Claude — Zero Coding</div>
+          <ul class="module-points">
+            <li>Use Claude to design, write, and launch a functional business website</li>
+            <li>Go from idea to live website without hiring a developer</li>
+          </ul>
+        </div>
+
+        <div class="module-card">
+          <div class="module-tag">Module 04</div>
+          <div class="module-title">Your Brand Kit, Built by Claude</div>
+          <ul class="module-points">
+            <li>Generate your brand voice, messaging, and positioning using Claude</li>
+            <li>Walk away with a ready-to-use brand identity built in one session</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="outcome-box">
+        <div class="outcome-icon">🎯</div>
+        <div>
+          <div class="outcome-label">Session Outcome</div>
+          <div class="outcome-text">Participants leave with a working AI setup, a lead generation system, a website framework, and a complete brand kit — all built using Claude and ready to deploy from day one.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SESSION 2 -->
+  <div class="session-block">
+    <div class="session-header">
+      <div>
+        <div class="session-label">Session 02</div>
+        <div class="session-name">GenAI Masterclass: Create Anything with AI</div>
+        <div class="session-trainer"><strong>Sorav Jain</strong> &nbsp;·&nbsp; Co-Founder, Digital Scholar &amp; Founder, echoVME Digital</div>
+      </div>
+      <div class="session-tag">GenAI Masterclass</div>
+    </div>
+    <div class="session-body">
+      <div class="modules-grid">
+
+        <div class="module-card">
+          <div class="module-tag">Module 01</div>
+          <div class="module-title">AI Visuals — Images &amp; Videos That Stop the Scroll</div>
+          <ul class="module-points">
+            <li>Generate high-quality AI images and videos using today's best tools</li>
+            <li>Create content at scale without a camera, studio, or production team</li>
+          </ul>
+        </div>
+
+        <div class="module-card">
+          <div class="module-tag">Module 02</div>
+          <div class="module-title">Presentations, Reimagined with AI</div>
+          <ul class="module-points">
+            <li>Build stunning, professional decks in minutes using AI</li>
+            <li>Never start from a blank slide again</li>
+          </ul>
+        </div>
+
+        <div class="module-card">
+          <div class="module-tag">Module 03</div>
+          <div class="module-title">The CRISP Formula — AI Writing That Actually Converts</div>
+          <ul class="module-points">
+            <li>Master a proven framework to get sharp, on-brand copy from any AI tool</li>
+            <li>Apply CRISP across captions, emails, pitches, and business communication</li>
+          </ul>
+        </div>
+
+        <div class="module-card">
+          <div class="module-tag">Module 04</div>
+          <div class="module-title">AI Avatars, Face &amp; Body Clones</div>
+          <ul class="module-points">
+            <li>Create a digital version of yourself that presents, speaks, and sells for you</li>
+            <li>Build your AI presence without stepping in front of a camera</li>
+          </ul>
+        </div>
+
+        <div class="module-card">
+          <div class="module-tag">Module 05</div>
+          <div class="module-title">Create Original Songs Using AI</div>
+          <ul class="module-points">
+            <li>Generate custom music and audio for your brand, content, and events</li>
+            <li>Turn a simple idea into a full track in minutes</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="outcome-box">
+        <div class="outcome-icon">🚀</div>
+        <div>
+          <div class="outcome-label">Session Outcome</div>
+          <div class="outcome-text">Participants will be able to create professional visuals, videos, presentations, and written content using AI — and have a digital clone ready to represent their brand 24/7.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SPEAKERS -->
+<div class="section" style="background: var(--cream-dark);">
+  <div class="eyebrow">Your Trainers</div>
+  <h2 class="section-title">The <em>Faces</em> Behind the Sessions</h2>
+  <p class="section-subtitle">Two founders who build with AI every single day — and teach it the same way.</p>
+  <div class="speakers-grid">
+
+    <div class="speaker-card">
+      <div class="speaker-initials">RJ</div>
+      <div class="speaker-name">Rishi Jain</div>
+      <div class="speaker-role">CEO &amp; Co-Founder, Digital Scholar</div>
+      <div class="speaker-bio">
+        AI educator and corporate trainer who has delivered sessions for Deloitte, Lakme, IDP Education, UTI Mutual Fund, and 50+ organisations across India. Known for turning complex AI tools into immediately actionable business workflows. Zero fluff, maximum output.
+      </div>
+    </div>
+
+    <div class="speaker-card">
+      <div class="speaker-initials">SJ</div>
+      <div class="speaker-name">Sorav Jain</div>
+      <div class="speaker-role">Co-Founder, Digital Scholar &amp; Founder, echoVME Digital</div>
+      <div class="speaker-bio">
+        One of India's most recognised voices in digital marketing and AI. Co-Founder of Digital Scholar and Founder of echoVME Digital. Sorav has trained over 1 lakh marketers and works at the intersection of AI, content, and brand building.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- INVESTMENT -->
+<div class="section investment-section">
+  <div class="eyebrow">Investment</div>
+  <h2 class="section-title">Choose Your <em>Format</em></h2>
+  <p class="section-subtitle">Both formats include back-to-back sessions by Rishi Jain and Sorav Jain, delivered offline at a venue of JITO Hyderabad's choice.</p>
+
+  <div class="investment-cards">
+
+    <div class="investment-card">
+      <div class="inv-duration">3-Hour Masterclass</div>
+      <div class="inv-price">₹2,75,000</div>
+      <div class="inv-price-sub">+ GST + Conveyance</div>
+      <ul class="inv-includes">
+        <li>Session 1 — The AI-Powered Business Playbook</li>
+        <li>Session 2 — GenAI Masterclass</li>
+        <li>Both sessions delivered back to back</li>
+        <li>Offline, at JITO Hyderabad's chosen venue</li>
+      </ul>
+    </div>
+
+    <div class="investment-card featured">
+      <div class="featured-badge">Recommended</div>
+      <div class="inv-duration">4-Hour Masterclass</div>
+      <div class="inv-price">₹4,00,000</div>
+      <div class="inv-price-sub">+ GST + Conveyance</div>
+      <ul class="inv-includes">
+        <li>Session 1 — The AI-Powered Business Playbook</li>
+        <li>Session 2 — GenAI Masterclass</li>
+        <li>Extended time for deeper hands-on learning</li>
+        <li>Offline, at JITO Hyderabad's chosen venue</li>
+      </ul>
+    </div>
+
+  </div>
+
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-brand">Digital Scholar &nbsp;&middot;&nbsp; JITO Hyderabad Proposal</div>
+  <div class="footer-contact">
+    <a href="mailto:bde@digitalscholar.in">bde@digitalscholar.in</a>
+    <a href="tel:+918610425655">+91 86104 25655</a>
+    <a href="https://digitalscholar.in" target="_blank">digitalscholar.in</a>
+  </div>
+  <div class="footer-copy">AI Masterclass Proposal for JITO Hyderabad &nbsp;|&nbsp; Digital Scholar &nbsp;|&nbsp; Confidential</div>
+</div>
+
+<script>
+  const blocks = document.querySelectorAll('.session-block');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.06 });
+  blocks.forEach(b => observer.observe(b));
+</script>
+
+</body>
+</html>
